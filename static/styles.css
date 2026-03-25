@@ -1,0 +1,155 @@
+/* ESTILOS PARA EL PROYECTO - 4TO AÑO SISTEMAS
+   Fix: Aplicando Grid a la clase .grid para que las cards se alineen bien.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: #f8f7ff;
+    background-image: radial-gradient(at 0% 0%, rgba(233, 223, 255, 0.5) 0px, transparent 50%),
+                      radial-gradient(at 100% 100%, rgba(240, 230, 255, 0.5) 0px, transparent 50%);
+    color: #2d264b;
+    min-height: 100vh;
+}
+
+/* Contenedor general para centrar el contenido */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header prolijo */
+header.header {
+    padding: 60px 0 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6b46c1 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+/* --- ACA ESTA LA MAGIA: El selector .grid que tenés en el HTML --- */
+.grid {
+    display: grid;
+    /* Forzamos las 3 columnas en desktop */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px;
+    padding-bottom: 50px;
+}
+
+/* Estilo de la Card Aesthetic */
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(107, 70, 193, 0.05);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(107, 70, 193, 0.12);
+}
+
+/* Layout interno de la card */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.chapter-number {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9f8fb5;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 20px;
+    color: #44337a;
+    margin-bottom: 8px;
+}
+
+.meta {
+    font-size: 14px;
+    color: #7c728e;
+    margin-bottom: 15px;
+}
+
+.ttl {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b46c1;
+    margin-top: auto; /* Empuja esto hacia abajo */
+    margin-bottom: 15px;
+}
+
+/* Badges / Estados */
+.badge {
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.disponible { background: #ede9fe; color: #5b21b6; }
+.reservado { background: #fef3c7; color: #92400e; } /* Un amarillito para variar */
+.alquilado { background: #6b46c1; color: #ffffff; }
+
+/* Botones y Forms */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary { background: #6b46c1; color: white; }
+.primary:hover { background: #553c9a; }
+
+.success { background: #10b981; color: white; } /* Verde para confirmar pago */
+
+.disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+
+/* Input de precio para que no quede feo */
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd6fe;
+    margin: 8px 0 12px;
+    outline: none;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); } /* 2 columnas en tablets */
+}
+
+@media (max-width: 650px) {
+    .grid { grid-template-columns: 1fr; } /* 1 columna en celu */
+    h1 { font-size: 2.2rem; }
+}

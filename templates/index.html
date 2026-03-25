@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Mandalorian - Alquiler de capítulos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>The Mandalorian</h1>
+      <p>Listado de capítulos con estado, reserva temporal y confirmación de pago.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="grid">
+      {% for cap in capitulos %}
+        <article class="card">
+          <div class="card-top">
+            <span class="chapter-number">Chapter {{ cap.id }}</span>
+
+            {% if cap.estado == "disponible" %}
+              <span class="badge disponible">Disponible</span>
+            {% elif cap.estado == "reservado" %}
+              <span class="badge reservado">Reservado</span>
+            {% else %}
+              <span class="badge alquilado">Alquilado</span>
+            {% endif %}
+          </div>
+
+          <h2>{{ cap.titulo }}</h2>
+          <p class="meta">Temporada {{ cap.temporada }} · Episodio {{ cap.capitulo }}</p>
+
+          {% if cap.estado == "reservado" %}
+            <p class="ttl">Reserva activa: {{ cap.tiempo_restante }}</p>
+          {% elif cap.estado == "alquilado" %}
+            <p class="ttl">Alquiler vigente: {{ cap.tiempo_restante }}</p>
+            <p class="price">Precio abonado: ${{ cap.precio }}</p>
+          {% else %}
+            <p class="ttl">Listo para alquilar</p>
+          {% endif %}
+
+          {% if cap.estado == "disponible" %}
+            <form action="{{ url_for('alquilar_capitulo', capitulo_id=cap.id) }}" method="post">
+              <button type="submit" class="btn primary">Alquilar</button>
+            </form>
+          {% elif cap.estado == "reservado" %}
+            <form action="{{ url_for('confirmar_pago') }}" method="post" class="payment-form">
+              <input type="hidden" name="capitulo_id" value="{{ cap.id }}">
+
+              <label>Precio</label>
+              <input type="number" step="0.01" min="0.01" name="precio" placeholder="Ej: 1500" required>
+
+              <button type="submit" class="btn success">Confirmar pago</button>
+            </form>
+          {% else %}
+            <button class="btn disabled" disabled>No disponible</button>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>
